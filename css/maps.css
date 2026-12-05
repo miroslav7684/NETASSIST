@@ -1,0 +1,76 @@
+/* NETASSIST - Етап 4: Табло с графика и карта на България */
+
+.card a { color: var(--blue); }
+
+.stat .compare {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- Графика ---------- */
+.chart { width: 100%; height: auto; max-width: 680px; display: block; }
+.chart .grid-line { stroke: var(--border); stroke-width: 1; }
+.chart text { fill: var(--muted); font-size: 12px; font-family: inherit; }
+.chart text.val { fill: var(--text); font-weight: 600; }
+.bar-bg { fill: var(--blue); }
+.bar-eu { fill: var(--muted); opacity: .7; }
+
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* ---------- Карта ---------- */
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.map-layout .card + .card { margin-top: 0; }
+
+.bgmap { width: 100%; height: auto; display: block; }
+.bgmap .outline {
+  fill: rgba(59, 130, 246, .07);
+  stroke: var(--blue);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.bgmap .dot { cursor: pointer; outline: none; }
+.bgmap .dot .ring { fill: none; stroke: transparent; stroke-width: 2; }
+.bgmap .dot .main { stroke: var(--bg2); stroke-width: 2; }
+.bgmap .dot:hover .ring,
+.bgmap .dot:focus .ring { stroke: var(--muted); }
+.bgmap .dot.sel .ring { stroke: var(--text); }
+.bgmap text {
+  fill: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 4px;
+  pointer-events: none;
+}
+
+textarea.note { width: 100%; min-height: 90px; resize: vertical; }
+
+@media (max-width: 900px) {
+  .map-layout { grid-template-columns: 1fr; }
+}

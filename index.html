@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NETASSIST</title>
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/guides.css">
+  <link rel="stylesheet" href="css/maps.css">
+  <link rel="stylesheet" href="css/workmap.css">
+  <link rel="stylesheet" href="css/stage5.css">
+  <link rel="stylesheet" href="css/sim.css">
+  <link rel="stylesheet" href="css/sim8.css">
+  <link rel="stylesheet" href="css/gmap.css">
+  <link rel="stylesheet" href="css/stage7.css">
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <g stroke="#3b82f6" stroke-width="3" fill="none" stroke-linecap="round">
+            <line x1="32" y1="32" x2="12" y2="14"/>
+            <line x1="32" y1="32" x2="52" y2="14"/>
+            <line x1="32" y1="32" x2="12" y2="50"/>
+            <line x1="32" y1="32" x2="52" y2="50"/>
+          </g>
+          <circle cx="12" cy="14" r="5" fill="#3b82f6"/>
+          <circle cx="52" cy="14" r="5" fill="#3b82f6"/>
+          <circle cx="12" cy="50" r="5" fill="#3b82f6"/>
+          <circle cx="52" cy="50" r="5" fill="#3b82f6"/>
+          <circle cx="32" cy="32" r="8" fill="#ef4444"/>
+        </svg>
+        <div class="brand-text">
+          <strong>NETASSIST</strong>
+          <small>Your Network. Your Control.</small>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <button class="collapse-btn" id="collapseBtn" title="Collapse">
+        <i data-lucide="panel-left-close"></i>
+        <span class="label" data-i18n="collapse"></span>
+      </button>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" aria-label="Menu"><i data-lucide="menu"></i></button>
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="top-actions">
+          <button class="chip" id="langBtn">BG</button>
+          <button class="icon-btn" id="themeBtn" aria-label="Theme"><i data-lucide="sun-moon"></i></button>
+        </div>
+      </header>
+      <main class="view" id="view"></main>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/guides.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/workmap.js"></script>
+  <script src="js/speed.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/gmap.js"></script>
+  <script src="js/sim.js"></script>
+  <script src="js/sim8-model.js"></script>
+  <script src="js/sim8-scene.js"></script>
+  <script src="js/sim8-ping.js"></script>
+  <script src="js/sim8-ui.js"></script>
+  <script src="js/sim8-panel.js"></script>
+  <script src="js/sim8-page.js"></script>
+  <script src="js/sites.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/extend.js"></script>
+</body>
+</html>

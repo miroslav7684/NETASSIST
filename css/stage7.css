@@ -1,0 +1,290 @@
+/* NETASSIST - Етап 7: Обекти (Site Manager), Настройки, PDF отчет */
+
+/* ---------- Полета в новите страници ---------- */
+.sm-wrap input[type="text"],
+.sm-wrap input[type="search"],
+.sm-wrap input[type="date"],
+.sm-wrap input[type="number"],
+.sm-wrap input[type="tel"],
+.sm-wrap select,
+.sm-wrap textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+.sm-wrap textarea { min-height: 96px; resize: vertical; line-height: 1.4; }
+.sm-wrap input:focus, .sm-wrap select:focus, .sm-wrap textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, .3);
+}
+.sm-wrap input.bad { border-color: var(--red); }
+.sm-wrap .btn { display: inline-flex; align-items: center; gap: 6px; }
+.sm-wrap .btn svg { width: 16px; height: 16px; }
+.sm-grow { flex: 2 1 240px; }
+.sm-dim { color: var(--muted); }
+.sm-lbl { color: var(--muted); font-size: 13px; }
+.sm-h { margin: 0 0 10px; font-size: 17px; }
+.sm-back { margin-bottom: 6px; }
+.sm-foot { margin: 14px 0 6px; }
+.sm-warn { color: var(--red); }
+
+/* ---------- Списък с обекти ---------- */
+.sm-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.sm-search { position: relative; flex: 1 1 260px; }
+.sm-search > svg, .sm-search > i {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; color: var(--muted); pointer-events: none;
+}
+.sm-search input { padding-left: 34px !important; }
+
+.sm-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.sm-fchip {
+  padding: 6px 12px;
+  min-height: 34px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.sm-fchip:hover { border-color: var(--blue); }
+.sm-fchip.active { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(59, 130, 246, .35); }
+.sm-fchip b { margin-left: 4px; color: var(--muted); }
+
+.sm-item { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.sm-thumb {
+  position: relative;
+  width: 64px; height: 64px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  color: var(--muted);
+}
+.sm-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sm-main { flex: 1 1 260px; min-width: 0; }
+.sm-title { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.sm-title strong { font-size: 16px; overflow-wrap: anywhere; }
+.sm-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; margin-top: 4px; }
+.sm-meta span { display: inline-flex; align-items: center; gap: 5px; overflow-wrap: anywhere; }
+.sm-meta svg { width: 14px; height: 14px; flex: 0 0 auto; color: var(--muted); }
+.sm-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.sm-none p { margin: 4px 0; }
+
+/* ---------- Етикети за статус ---------- */
+.sm-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  border: 1px solid;
+  font-size: 12px; font-weight: 600;
+  white-space: nowrap;
+}
+.sm-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.sm-badge.st-planned { color: #3b82f6; border-color: #3b82f6; background: rgba(59, 130, 246, .12); }
+.sm-badge.st-progress { color: #d97706; border-color: #f59e0b; background: rgba(245, 158, 11, .12); }
+.sm-badge.st-done { color: #16a34a; border-color: #22c55e; background: rgba(34, 197, 94, .12); }
+.sm-badge.st-attention { color: #ef4444; border-color: #ef4444; background: rgba(239, 68, 68, .12); }
+
+/* ---------- Оборудване ---------- */
+.sm-eq-head { display: none; }
+.sm-eq {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 8px 0;
+}
+.sm-c { display: block; min-width: 0; }
+.sm-cl { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.sm-eq .t { grid-column: span 4; }
+.sm-eq .m { grid-column: span 8; }
+.sm-eq .s { grid-column: span 5; }
+.sm-eq .p { grid-column: span 4; }
+.sm-eq .q { grid-column: span 3; }
+.sm-eq .n { grid-column: span 12; }
+.sm-eq .x { grid-column: span 12; display: flex; gap: 6px; justify-content: flex-end; }
+@media (max-width: 640px) {
+  .sm-eq .t, .sm-eq .m, .sm-eq .s, .sm-eq .p, .sm-eq .n { grid-column: span 12; }
+  .sm-eq .q { grid-column: span 6; }
+  .sm-eq .x { grid-column: span 6; align-items: flex-end; }
+}
+@media (min-width: 1280px) {
+  .sm-eq-head, .sm-eq {
+    grid-template-columns: 150px minmax(0, 1.2fr) minmax(0, 1fr) 140px 74px minmax(0, 1.2fr) 76px;
+  }
+  .sm-eq-head { display: grid; gap: 8px; font-size: 12px; color: var(--muted); padding: 0 0 2px; }
+  .sm-eq { padding: 0; border: 0; margin: 6px 0; }
+  .sm-eq .sm-c { grid-column: auto; }
+  .sm-eq .x { align-items: center; }
+  .sm-cl { display: none; }
+}
+.sm-noeq { margin: 6px 0; }
+
+.sm-ib {
+  width: 36px; height: 36px;
+  padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: inherit;
+  cursor: pointer;
+}
+.sm-ib:hover { border-color: var(--blue); }
+.sm-ib svg { width: 16px; height: 16px; }
+
+.sm-addrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.sm-add {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 12px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: inherit;
+  font: inherit; font-size: 14px;
+  cursor: pointer;
+}
+.sm-add:hover { border-color: var(--blue); }
+.sm-add svg { width: 16px; height: 16px; }
+
+/* ---------- Снимки ---------- */
+.sm-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 6px 0; }
+.sm-ph { position: relative; margin: 0; padding: 8px; border: 1px solid var(--border); border-radius: 10px; }
+.sm-ph img { display: block; width: 100%; height: 110px; object-fit: cover; border-radius: 6px; background: var(--border); }
+.sm-ph input { margin-top: 6px; }
+.sm-ph .sm-ib { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; background: rgba(0, 0, 0, .65); color: #fff; border-color: transparent; }
+
+/* ---------- Прозорец и съобщение ---------- */
+.na-modal-back {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0, 0, 0, .6);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.na-modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow: auto;
+  background: var(--bg); color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+}
+.na-modal h3 { margin: 0 0 10px; font-size: 18px; }
+.na-modal-body p { margin: 8px 0; line-height: 1.5; }
+.na-modal-btns { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.na-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 2100;
+  transform: translate(-50%, 20px);
+  max-width: min(92vw, 520px);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--bg); color: inherit;
+  border: 1px solid var(--blue);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .4);
+  font-size: 14px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.na-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Настройки ---------- */
+.st-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 8px 0; }
+.st-lbl { min-width: 110px; color: var(--muted); }
+.st-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.st-segb {
+  padding: 9px 18px; min-height: 40px;
+  background: var(--bg); color: inherit;
+  border: 0; font: inherit; cursor: pointer;
+}
+.st-segb + .st-segb { border-left: 1px solid var(--border); }
+.st-segb.active { background: var(--blue); color: #fff; }
+.st-del {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.st-del:first-child { border-top: 0; padding-top: 0; }
+.st-del:last-child { padding-bottom: 0; }
+.st-del .hint { margin: 2px 0 0; }
+.st-radio { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0; cursor: pointer; }
+.st-radio input { margin-top: 3px; width: 18px; height: 18px; flex: 0 0 auto; }
+
+/* ============================================================
+   PDF ОТЧЕТ (печат)
+   На екрана #naPrint е скрит. При печат се показва само той.
+   ============================================================ */
+#naPrint { display: none; }
+@page { size: A4; margin: 14mm 14mm 16mm; }
+
+@media print {
+  html, body { height: auto !important; overflow: visible !important; }
+  body.na-printing { background: #fff !important; color: #111 !important; }
+  body.na-printing > *:not(#naPrint) { display: none !important; }
+  body.na-printing #naPrint { display: block !important; }
+
+  #naPrint {
+    font-family: "Segoe UI", Arial, "Helvetica Neue", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #111;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #naPrint .rp-head {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 8px; margin-bottom: 14px;
+  }
+  #naPrint .rp-brand { display: flex; align-items: center; gap: 8px; font-size: 14pt; letter-spacing: .5px; }
+  #naPrint .rp-brand svg { width: 26px; height: 26px; }
+  #naPrint .rp-doc { font-size: 10pt; letter-spacing: 2px; color: #555; font-weight: 700; }
+  #naPrint h1 { font-size: 20pt; margin: 0 0 10px; overflow-wrap: anywhere; color: #111; }
+  #naPrint h2 {
+    font-size: 12pt; margin: 16px 0 6px; padding-bottom: 3px;
+    border-bottom: 1px solid #c7cfdd; color: #1e3a8a;
+    break-after: avoid;
+  }
+  #naPrint .rp-info { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  #naPrint .rp-info th {
+    text-align: left; width: 16%; font-weight: 600; color: #555;
+    padding: 5px 8px; background: #f1f5f9; border: 1px solid #d5dbe5;
+  }
+  #naPrint .rp-info td { width: 34%; padding: 5px 8px; border: 1px solid #d5dbe5; overflow-wrap: anywhere; }
+  #naPrint .rp-st {
+    display: inline-block; padding: 1px 10px; border-radius: 99px; border: 1px solid;
+    font-weight: 700; font-size: 9.5pt;
+  }
+  #naPrint .rp-planned { color: #1d4ed8; background: #dbeafe; border-color: #93c5fd; }
+  #naPrint .rp-progress { color: #92400e; background: #fef3c7; border-color: #fcd34d; }
+  #naPrint .rp-done { color: #166534; background: #dcfce7; border-color: #86efac; }
+  #naPrint .rp-attention { color: #991b1b; background: #fee2e2; border-color: #fca5a5; }
+  #naPrint .rp-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #naPrint .rp-eq { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  #naPrint .rp-eq th { background: #1e3a8a; color: #fff; text-align: left; padding: 5px 6px; }
+  #naPrint .rp-eq td { padding: 4px 6px; border-bottom: 1px solid #d5dbe5; vertical-align: top; overflow-wrap: anywhere; }
+  #naPrint .rp-eq tr { break-inside: avoid; }
+  #naPrint .rp-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #naPrint .rp-photos figure { margin: 0; padding: 5px; border: 1px solid #d5dbe5; border-radius: 4px; break-inside: avoid; }
+  #naPrint .rp-photos img { display: block; width: 100%; max-height: 62mm; object-fit: contain; background: #f8fafc; }
+  #naPrint .rp-photos figcaption { font-size: 9pt; color: #444; margin-top: 4px; overflow-wrap: anywhere; }
+  #naPrint .rp-sign { display: flex; gap: 30px; margin-top: 22px; break-inside: avoid; }
+  #naPrint .rp-sign div { flex: 1; text-align: center; font-size: 9.5pt; color: #444; }
+  #naPrint .rp-sign span { display: block; border-bottom: 1px solid #111; height: 22px; margin-bottom: 4px; }
+  #naPrint .rp-foot { margin-top: 12px; font-size: 8.5pt; color: #777; text-align: center; }
+}

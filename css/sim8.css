@@ -1,0 +1,63 @@
+/* ============================================================
+   NETASSIST - Етап 8: стилове за симулатора (интернет, PoE, стени, Wi-Fi)
+   ============================================================ */
+
+/* ---------- Палитра по групи ---------- */
+.sim-pal.sim-pal-groups { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-start; }
+.sim-grp { display: flex; flex-direction: column; gap: 4px; }
+.sim-grp-t { color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.sim-grp-b { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ---------- Връзки ---------- */
+.sim-link.fiber { stroke: #f97316; stroke-width: 3; }
+.sim-link.down { stroke: #ef4444; stroke-dasharray: 3 7; opacity: .85; }
+.sim-link.wifi.q-great { stroke: #22c55e; }
+.sim-link.wifi.q-good { stroke: #84cc16; }
+.sim-link.wifi.q-weak { stroke: #f59e0b; }
+.sim-link.wifi.q-vweak { stroke: #f97316; }
+.sim-link.wifi.q-none { stroke: #ef4444; stroke-dasharray: 2 9; }
+
+/* избраната или осветената връзка пази своя цвят */
+.sim-link.hl-ok, .sim-link.hl-bad, .sim-link.sel { stroke-dasharray: none; opacity: 1; }
+.sim-link.hl-ok { stroke: #22c55e; }
+.sim-link.hl-bad { stroke: #ef4444; }
+.sim-link.sel { stroke: var(--blue); }
+
+/* етикет на връзката (метри или dBm) */
+.sim-ll { fill: var(--muted); font-size: 10.5px; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.sim-ll.bad { fill: #ef4444; font-weight: 700; }
+
+/* ---------- Устройства ---------- */
+.sim-dev.sim-off { opacity: .45; }
+.sim-dev.sim-off .sim-box { stroke-dasharray: 4 4; }
+.sim-bolt { font-size: 13px; fill: #facc15; pointer-events: none; }
+
+/* ---------- Стени ---------- */
+.sim-wall { cursor: grab; }
+.sim-wall-hit { stroke: transparent; stroke-width: 22; stroke-linecap: round; pointer-events: stroke; }
+.sim-wall-line { stroke-linecap: butt; pointer-events: none; }
+.sim-wall.drywall .sim-wall-line { stroke: #94a3b8; stroke-width: 6; stroke-dasharray: 10 5; }
+.sim-wall.concrete .sim-wall-line { stroke: #78716c; stroke-width: 10; }
+.sim-wall:hover .sim-wall-line { filter: brightness(1.25); }
+.sim-wall.sel .sim-wall-line { filter: drop-shadow(0 0 5px rgba(59, 130, 246, .9)); stroke: var(--blue); }
+.sim-wall.pend .sim-wall-line { stroke-dasharray: 5 4; }
+.sim-svg[data-tool="cable"] .sim-wall, .sim-svg[data-tool="wifi"] .sim-wall { cursor: not-allowed; }
+.sim-svg[data-tool="delete"] .sim-wall { cursor: pointer; }
+
+/* ---------- Легенда ---------- */
+.sim-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.sim-line-key.fiber { border-top: 3px solid #f97316; }
+.sim-line-key.down { border-top: 3px dotted #ef4444; }
+.sim-line-key.wifi.q-great { border-top-color: #22c55e; }
+.sim-line-key.wifi.q-weak { border-top-color: #f59e0b; }
+.sim-line-key.wifi.q-none { border-top-color: #ef4444; }
+.sim-bolt-key { font-style: normal; color: #facc15; margin-right: 6px; }
+
+/* ---------- Панел ---------- */
+.sim-route { margin: 6px 0; }
+.sim-note { color: var(--muted); font-size: 14px; min-height: 34px; display: flex; align-items: center; }
+
+@media (max-width: 640px) {
+  .sim-pal.sim-pal-groups { gap: 8px 12px; }
+  .sim-wall-hit { stroke-width: 30; }
+}

@@ -1,0 +1,28 @@
+/* ============================================================
+   NETASSIST - Етап 9: карта на света (Глобален интернет)
+   ============================================================ */
+
+.gm-wrap { position: relative; margin-top: 12px; }
+.gm-map { height: 460px; border-radius: 10px; border: 1px solid var(--border); overflow: hidden; background: #dbe7f3; }
+.gm-badge {
+  position: absolute; left: 10px; bottom: 28px; z-index: 500;
+  background: rgba(15, 23, 42, .82); color: #fbbf24; border: 1px solid #f59e0b;
+  border-radius: 6px; padding: 4px 8px; font-size: 12px; font-weight: 600; pointer-events: none;
+}
+
+/* анимирани линии (илюстрация) */
+.gm-flow { stroke-dasharray: 6 10; animation: gm-dash 1.4s linear infinite; }
+@keyframes gm-dash { to { stroke-dashoffset: -32; } }
+.gm-still .gm-flow { animation: none; }
+@media (prefers-reduced-motion: reduce) { .gm-flow { animation: none; } }
+
+/* легенда */
+.gm-legend { margin-top: 10px; align-items: center; }
+.gm-scale { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.gm-grad { display: inline-block; width: 110px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, rgb(198, 219, 239), rgb(8, 48, 107)); border: 1px solid var(--border); }
+.gm-flow-key { display: inline-block; width: 24px; height: 0; border-top: 3px dashed #f59e0b; vertical-align: middle; margin-right: 6px; }
+
+@media (max-width: 640px) {
+  .gm-map { height: 340px; }
+  .gm-badge { font-size: 11px; }
+}

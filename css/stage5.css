@@ -1,0 +1,48 @@
+/* NETASSIST - Етап 5: Скорост и Глобален интернет */
+
+/* ---------- Раздели (Тест / Статистика) ---------- */
+.sx-tabs { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+.sx-tab {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+}
+.sx-tab:hover { border-color: var(--blue); }
+.sx-tab.active { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(59, 130, 246, .35); }
+
+/* ---------- Тест на скоростта ---------- */
+.sx-test { text-align: center; }
+.sx-phase { color: var(--muted); font-size: 14px; min-height: 20px; }
+.sx-big { font-size: 56px; font-weight: 700; line-height: 1.1; margin: 8px 0 14px; }
+.sx-big small { font-size: 18px; font-weight: 500; color: var(--muted); }
+.sx-bar { height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; max-width: 520px; margin: 0 auto; }
+.sx-bar > div { height: 100%; width: 0; background: var(--blue); border-radius: 99px; transition: width .25s ease; }
+.sx-test .form-row { justify-content: center; }
+.sx-test .error-box { margin-top: 14px; text-align: left; }
+.sx-unit { font-size: 14px; font-weight: 500; color: var(--muted); }
+.sx-meta { margin-top: 16px; }
+#spRes .grid + .card { margin-top: 16px; }
+
+/* ---------- Графика с измервания ---------- */
+.chart .sx-dl { fill: #3b82f6; }
+.chart .sx-ul { fill: #ef4444; }
+
+/* ---------- Глобален интернет ---------- */
+.gb-countries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 6px 14px;
+  margin-top: 6px;
+}
+.gb-check { display: flex; align-items: center; gap: 8px; font-size: 14px; min-height: 32px; cursor: pointer; }
+.gb-check input { width: 18px; height: 18px; }
+.gb-h { margin: 22px 0 8px; font-size: 15px; font-weight: 600; }
+.chart .gb-year { fill: var(--muted); font-size: 11px; }
+#gbOut .chart, #spPaneStats .chart { margin-top: 4px; }
+#gbOut .legend { margin-top: 8px; }

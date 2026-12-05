@@ -1,0 +1,136 @@
+/* NETASSIST - Етап 6: Мрежов симулатор */
+
+/* ---------- Ленти с бутони ---------- */
+.sim-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0; }
+.sim-lbl { color: var(--muted); font-size: 13px; min-width: 130px; }
+.sim-pal { display: flex; gap: 6px; flex-wrap: wrap; }
+.sim-add, .sim-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sim-add:hover, .sim-tool:hover { border-color: var(--blue); }
+.sim-add svg, .sim-tool svg { width: 16px; height: 16px; }
+.sim-tool.active { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(59, 130, 246, .35); }
+.sim-row select { min-width: 220px; max-width: 100%; }
+
+/* ---------- Платно + панел ---------- */
+.sim-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; margin: 10px 0; }
+.sim-layout > .card { margin: 0; }
+@media (max-width: 1000px) { .sim-layout { grid-template-columns: minmax(0, 1fr); } }
+
+.sim-canvas { position: relative; }
+.sim-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sim-svg[data-tool="cable"], .sim-svg[data-tool="wifi"] { cursor: crosshair; }
+.sim-svg[data-tool="delete"] { cursor: not-allowed; }
+.sim-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.sim-msg { padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; font-size: 14px; border: 1px solid var(--border); }
+.sim-msg.hide { display: none; }
+.sim-msg.info { border-color: var(--blue); }
+.sim-msg.ok { border-color: var(--green); }
+.sim-msg.warn { border-color: #f59e0b; }
+
+/* ---------- Устройства и връзки в SVG ---------- */
+.sim-dev { cursor: grab; }
+.sim-dev:active { cursor: grabbing; }
+.sim-svg[data-tool="cable"] .sim-dev, .sim-svg[data-tool="wifi"] .sim-dev, .sim-svg[data-tool="delete"] .sim-dev { cursor: pointer; }
+.sim-box { fill: var(--bg); stroke-width: 2; }
+.sim-dev:hover .sim-box { stroke-width: 3; }
+.sim-dev.sel .sim-box { stroke-width: 4; filter: drop-shadow(0 0 5px rgba(59, 130, 246, .8)); }
+.sim-dev.pend .sim-box { stroke-dasharray: 5 4; stroke-width: 3; }
+.sim-abbr { font-size: 20px; font-weight: 700; }
+.sim-name { fill: currentColor; font-size: 12px; font-weight: 600; }
+.sim-ip { fill: var(--muted); font-size: 10.5px; }
+.sim-dot.ok { fill: #22c55e; }
+.sim-dot.warn { fill: #f59e0b; }
+.sim-dot.err { fill: #ef4444; }
+
+.sim-hit { stroke: transparent; stroke-width: 16; pointer-events: stroke; cursor: pointer; }
+.sim-link { stroke: #64748b; stroke-width: 3; pointer-events: none; stroke-linecap: round; }
+.sim-link.wifi { stroke: #38bdf8; stroke-dasharray: 7 6; }
+.sim-link.hl-ok { stroke: #22c55e; stroke-width: 5; }
+.sim-link.hl-bad { stroke: #ef4444; stroke-width: 5; }
+.sim-link.sel { stroke: var(--blue); stroke-width: 5; }
+
+.sim-legend { margin-top: 10px; }
+.sim-line-key { display: inline-block; width: 22px; height: 0; border-top: 3px solid #64748b; vertical-align: middle; margin-right: 6px; }
+.sim-line-key.wifi { border-top: 3px dashed #38bdf8; }
+
+/* ---------- Панел за настройки ---------- */
+.sim-panel h2 { margin: 0 0 12px; font-size: 18px; }
+.sim-panel .muted, .muted { color: var(--muted); font-weight: 400; font-size: 14px; }
+.sim-body { margin-top: 12px; }
+.sim-check { display: flex; align-items: center; gap: 8px; min-height: 34px; cursor: pointer; font-size: 14px; }
+.sim-check input { width: 18px; height: 18px; flex: none; }
+.sim-live { margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 8px; font-size: 13px; line-height: 1.6; }
+.sim-bad { color: var(--red); }
+.sim-h { margin: 18px 0 8px; font-size: 14px; font-weight: 600; }
+.sim-iface { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
+.sim-iface summary, .sim-sum { cursor: pointer; font-weight: 600; font-size: 14px; }
+.sim-route { margin: 8px 0; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.sim-route .form-row { align-items: flex-end; }
+.sim-ports { display: grid; gap: 8px; }
+.sim-port { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+.sim-port-h { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.sim-note { padding: 10px 0; font-size: 14px; color: var(--muted); }
+.sim-ports-list { margin: 8px 0; padding-left: 18px; font-size: 14px; }
+.sim-panel input[type="text"], .sim-panel input[type="number"], .sim-panel select { width: 100%; box-sizing: border-box; }
+
+/* ---------- Резултат от ping ---------- */
+.sim-verdict { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); margin-top: 14px; line-height: 1.5; }
+.sim-verdict.ok { border-color: var(--green); background: rgba(34, 197, 94, .08); }
+.sim-verdict.bad { border-color: var(--red); background: rgba(239, 68, 68, .08); }
+.sim-verdict p { margin: 8px 0 4px; }
+.sim-verdict ul { margin: 4px 0 0; padding-left: 20px; }
+.sim-steps { list-style: none; margin: 0; padding: 0; }
+.sim-steps li { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.45; }
+.sim-steps li .ic { flex: none; width: 18px; text-align: center; font-weight: 700; }
+.sim-steps li.ok .ic { color: var(--green); }
+.sim-steps li.bad .ic { color: var(--red); }
+.sim-steps li.info .ic { color: var(--muted); }
+.sim-steps li.sep { display: block; font-weight: 600; color: var(--muted); padding-top: 12px; }
+
+/* ---------- Проверка на мрежата ---------- */
+.sim-diag { list-style: none; margin: 0; padding: 0; }
+.sim-diag li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 4px; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.45; cursor: pointer; }
+.sim-diag li:hover { background: rgba(59, 130, 246, .06); }
+.sim-diag .badge { flex: none; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--border); }
+.sim-diag li.err .badge { border-color: var(--red); color: var(--red); }
+.sim-diag li.warn .badge { border-color: #f59e0b; color: #f59e0b; }
+.sim-diag li.info .badge { color: var(--muted); }
+
+/* ---------- Обяснения ---------- */
+.sim-learn { margin: 8px 0 0; padding-left: 20px; line-height: 1.6; font-size: 14px; }
+.sim-learn li { margin: 4px 0; }

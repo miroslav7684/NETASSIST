@@ -1,0 +1,102 @@
+/* NETASSIST - Етап 3: Диагностика и Настройка на устройства */
+
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.pick {
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.pick:hover { border-color: var(--blue); box-shadow: var(--glow-blue); }
+.pick strong { display: block; font-size: 15px; margin-bottom: 4px; }
+.pick span { font-size: 12px; color: var(--muted); }
+
+.progress {
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 12px 0 4px;
+}
+.progress > div {
+  height: 100%;
+  background: var(--blue);
+  transition: width .3s;
+}
+.progress-text { font-size: 12px; color: var(--muted); }
+
+.step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-top: 10px;
+  background: var(--bg);
+}
+.step input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.step .num {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+.step label { font-weight: 600; font-size: 14px; cursor: pointer; display: block; }
+.step p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.step.done { opacity: .55; }
+.step.done label { text-decoration: line-through; }
+
+.cmd {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.cmd code {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.cmd .copy {
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.cmd .copy:hover { color: var(--text); border-color: var(--blue); }
+
+.guide-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+.guide-head h2 { margin: 0; flex: 1; }
+.btn.small { min-height: 34px; padding: 0 14px; font-size: 13px; }
+
+.mono-cell {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
